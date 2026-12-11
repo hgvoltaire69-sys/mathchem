@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16192e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>CHEM 101</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8f3f1;--bg2:#ece6fa;--card:#fff;--ink:#232150;--soft:#5b5a7e;--c:#6c55c9;--ok:#13795b;--bad:#b3324b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16192e;--bg2:#241d3d;--card:#252945;--ink:#f0efff;--soft:#b9b8d8;--ok:#6ee0b5;--bad:#ff9aac}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:500 16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed}
+h1,h2,h3,.sym{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}
+#app{position:relative;max-width:520px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+#splash{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:linear-gradient(160deg,#d9f0ea,#e9e0fa);color:#37316b;transition:opacity .6s}
+#splash h1{font-size:3.4rem;margin:0;animation:in 1.4s ease both}
+#splash.gone{opacity:0;pointer-events:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.bub{position:fixed;bottom:-90px;border-radius:50%;background:#7fcfc455;animation:up 16s linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-120vh)}}
+@media(prefers-reduced-motion:reduce){.bub{display:none}#splash h1{animation-duration:.01s}}
+header h1{font-size:2.3rem;margin:8px 0}
+button,select,input{font:800 1rem Nunito,system-ui,sans-serif;border-radius:14px;min-height:48px}
+button{border:0;cursor:pointer;padding:10px 18px;background:var(--c);color:#fff;box-shadow:0 4px 0 #0003}
+button:active{transform:translateY(3px);box-shadow:none}
+button.alt{background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+select,input{width:100%;padding:8px 12px;border:2px solid var(--c);background:var(--card);color:var(--ink);margin:4px 0 12px}
+.tile{display:flex;gap:16px;align-items:center;width:100%;text-align:left;margin:16px 0;padding:16px;background:var(--c);border-radius:22px}
+.sym{flex:none;width:76px;height:84px;display:grid;place-content:center;text-align:center;font-size:2rem;background:#fff;color:var(--c);border-radius:12px}
+.tile b{display:block;font:700 1.25rem Fredoka,sans-serif}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:14px 0;border-top:7px solid var(--c);box-shadow:0 8px 20px #3a2f7a1f}
+.card h3{margin:0 0 6px}
+.math{background:var(--bg2);border-radius:12px;padding:10px;text-align:center;font-weight:800;overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.row>button{flex:1}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.15rem;font-weight:800}
+.eq input{width:58px;text-align:center;margin:0;padding:4px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:4px}
+body{background-attachment:scroll;min-height:100dvh;overflow-x:hidden}
+button{touch-action:manipulation}
+#app{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#app.in{animation:in .55s ease both}
+.card{border:0;border-radius:4px 18px 6px 14px;padding:18px 16px 16px 34px;background:linear-gradient(90deg,transparent 22px,#e2556677 22px 24px,transparent 24px),repeating-linear-gradient(transparent 0 30px,#6c8fd622 30px 31px),var(--card)}
+#fb .card,#list .card{animation:in .6s ease both}
+.work{font:700 1.7rem/2.3 Caveat,cursive;text-align:center;margin:8px 0}
+.o{position:relative;display:inline-block;padding:0 9px;white-space:nowrap}
+.o svg{position:absolute;left:-3px;top:0;width:calc(100% + 6px);height:100%;overflow:visible;pointer-events:none}
+.o path{fill:none;stroke:#e0314b;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;animation:draw .9s .5s ease both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}}
+.x{position:relative;display:inline-block}
+.x:after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:3px;background:#e0314b;transform:rotate(-14deg);animation:in .5s 1s both}
+.note{font:700 1.4rem/1.2 Caveat,cursive;color:var(--bad);transform:rotate(-2deg);margin:6px 0 14px}
+.note:before{content:"⤴ ";font-size:1.7rem}
+.why{margin:0}.why b{background:linear-gradient(transparent 55%,#ffd36b99 55%)}
+@media(min-width:700px){body{font-size:18px}#app{max-width:760px}.work{font-size:2.1rem}}
+@media(min-width:1000px) and (orientation:landscape){#app{max-width:1100px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tiles .tile{flex-direction:column;text-align:center;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}#body{max-width:900px;margin:auto}}
+@media(prefers-reduced-motion:reduce){#app.in,.card,.o path,.x:after{animation:none!important}}
+.board{background:#fdfefe;color:#1f2a5a;border:10px solid #b9c2cc;border-radius:14px;padding:6px 14px 18px;box-shadow:0 10px 24px #0003,inset 0 0 30px #7a8aa022;font-family:Caveat,cursive}
+.stp{margin-top:12px;scroll-margin:20px}
+.stp h4{font-size:1.5rem;margin:0;color:#0f6f69;text-decoration:underline wavy #0f6f6955;text-underline-offset:5px}
+.board .work{margin:2px 0}.board .note{color:#c4213c;margin:0 0 4px 12px}
+.aside{font-size:1.3rem;line-height:1.25;margin:4px 0 0 12px;color:#5b3fb0}
+.stp>*{animation:write .45s ease both}.stp .work{animation:none}.stp .note{animation-delay:.3s}.stp .aside{animation-delay:.6s}
+.work .n{display:inline-block;animation:write .45s ease .1s both}.still *,.still *::after{animation:none!important}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.fr>span{padding:0 .2em;white-space:nowrap}.fr>span+span{border-top:2px solid currentColor}
+.board table.keep{animation:none}.chg{animation:chg 1.2s ease}@keyframes chg{from{background:#ffd36b}}
+@keyframes write{from{clip-path:inset(-20px 100% -20px -20px)}to{clip-path:inset(-20px)}}
+.board .o path{animation-delay:.45s}.board .x:after{animation-delay:.55s}
+@media(min-width:700px){.board{padding:12px 32px 26px}}
+@media(prefers-reduced-motion:reduce){.work .n,.chg,.stp>*,.board .o path,.board .x:after{animation:none!important}}
+.how{font:500 1rem/1.5 Nunito,system-ui,sans-serif;margin:6px 0;padding-left:20px}.how li{margin-bottom:4px}
+.board table{max-width:320px;margin:6px auto;font-size:1.4rem;border-bottom:2px solid #1f2a5a55}
+.stp .how{animation-delay:.45s}.stp table{animation-delay:.55s}
+.board#list{position:relative;overflow:hidden;display:grid}
+#list>.stp{grid-area:1/1}
+.stp.ghost{visibility:hidden;pointer-events:none}.ghost,.ghost *{animation:none!important}
+.stp.wipe{animation:wipe .75s ease-in-out forwards}
+@keyframes wipe{from{clip-path:inset(-20px)}to{clip-path:inset(-20px -20px -20px 100%)}}
+.eraser{display:none;position:absolute;top:50%;left:-50px;width:64px;height:min(72%,190px);border-radius:10px;background:linear-gradient(90deg,#3c4a78 0 22%,#8a7d68 22%);box-shadow:-24px 0 36px #7a8aa033,0 6px 12px #0004;transform:translateY(-50%) rotate(-2deg);pointer-events:none;z-index:2}
+.eraser.go{display:block;animation:sweep .75s ease-in-out forwards}
+@keyframes sweep{85%{opacity:1}to{left:calc(100% - 78px);opacity:0}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,select,input{touch-action:manipulation}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.pick button{min-height:auto;padding:6px 12px;background:#fff;color:#1f2a5a;border:2px solid #c9cfdc;box-shadow:none}.pick button.on{border-color:var(--c);background:var(--c);color:#fff}
+button:disabled{opacity:.4;pointer-events:none}
+.dock{position:sticky;bottom:0;z-index:5;margin:0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg2) 28%)}
+@media(orientation:landscape) and (min-width:640px) and (max-width:999px){#app{max-width:900px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tiles .tile{flex-direction:column;text-align:center;justify-content:center;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(orientation:landscape) and (min-width:1000px) and (max-height:850px){header h1{font-size:1.9rem}.work{font-size:1.8rem;line-height:2}.board table{font-size:1.2rem}.how{font-size:.95rem}}
+@media(orientation:landscape) and (max-height:520px){
+#app{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+header h1{font-size:1.7rem;margin:2px 0}header p{margin:2px 0 6px}
+.tile{padding:10px;margin:8px 0}.sym{width:60px;height:64px;font-size:1.6rem}
+.card{margin:10px 0;padding:12px 14px 12px 34px}
+.work{font-size:1.4rem;line-height:1.9}.note{font-size:1.2rem}.stp h4{font-size:1.25rem}
+.board{padding:2px 14px 10px}.board table{font-size:1.15rem;max-width:260px}.how{font-size:.9rem;line-height:1.35}.aside{font-size:1.1rem}
+button{min-height:44px;padding:6px 14px}}
+</style>
+</head>
+<body>
+<div id="splash"><h1>CHEM 101</h1></div>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+const rnd=a=>a[Math.random()*a.length|0], fmt=x=>+x.toPrecision(4);
+const near=(a,b)=>Math.abs(a-b)<=Math.abs(b)*.01;
+const sub=f=>f.replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>');
+const frac=s=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>'),fb=(a,b)=>frac(`{${a}|${b}}`);
+const AW={H:1.008,C:12.01,N:14.01,O:16,Al:26.98,Cl:35.45,K:39.1,Ca:40.08,Fe:55.85,P:30.97};
+function atoms(f){const s=[{}];for(const [,el,n,p,m] of f.matchAll(/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g)){const t=s[s.length-1];if(el)t[el]=(t[el]||0)+ +(n||1);else if(p)s.push({});else{const g=s.pop(),u=s[s.length-1];for(const k in g)u[k]=(u[k]||0)+g[k]*(m||1)}}return s[0]}
+const mm=f=>Object.entries(atoms(f)).reduce((a,[e,n])=>a+AW[e]*n,0);
+
+const RX=[['H2 O2','H2O',[2,1,2]],['N2 H2','NH3',[1,3,2]],['CH4 O2','CO2 H2O',[1,2,1,2]],['Fe O2','Fe2O3',[4,3,2]],['Al HCl','AlCl3 H2',[2,6,2,3]],['C3H8 O2','CO2 H2O',[1,5,3,4]],['KClO3','KCl O2',[2,2,3]],['Ca(OH)2 H3PO4','Ca3(PO4)2 H2O',[3,2,1,6]]]
+.map(([l,r,k])=>({l:l.split(' '),all:(l+' '+r).split(' '),k}));
+const eqText=(x,co)=>x.all.map((f,i)=>(i==x.l.length?'→ ':i?'+ ':'')+(co&&x.k[i]>1?x.k[i]:'')+sub(f)).join(' ');
+
+const T={
+da:{sym:'Da',name:'Dimensional analysis',tag:'Convert units without guessing',c:'#0f7f78',
+lesson:[['The big idea','Multiply by conversion factors that equal 1. The value stays the same, only the unit changes.'],['Conversion factor','Since 1 km = 1000 m, you can write it two ways:<div class="math">'+fb('1000 m','1 km')+' &nbsp;or&nbsp; '+fb('1 km','1000 m')+'</div>'],['Which way up?','Put the unit you want to <b>remove</b> on the bottom. Same unit on top and bottom cancels.'],['Know these','1 km = 1000 m<br>1 m = 100 cm<br>1 in = 2.54 cm<br>1 kg = 1000 g<br>1 L = 1000 mL<br>1 h = 60 min<br>1 min = 60 s']],
+},
+bl:{sym:'Bl',name:'Balancing equations',tag:'Same atoms on both sides',c:'#bd3f61',
+lesson:[['Conservation of mass','Atoms are never created or destroyed. Each element needs the same count on both sides.'],['Subscripts: what it is','The small number counts atoms inside one molecule. It is part of the substance’s identity: H<sub>2</sub>O is water, H<sub>2</sub>O<sub>2</sub> is hydrogen peroxide. Never change it when balancing.'],['Coefficients: how many','The big number in front counts molecules. It is the only number you may change. 3 H<sub>2</sub>O means 6 H and 3 O.'],['Counting','2 Ca(OH)<sub>2</sub> has 2 Ca, 4 O and 4 H.'],['Order that helps','Balance metals, then nonmetals, then H, then O. Leave lone elements for last. Use the smallest whole numbers.']],
+},
+st:{sym:'St',name:'Stoichiometry',tag:'From grams to moles to grams',c:'#6c4fc4',
+lesson:[['What it does','A balanced equation is a recipe. Its coefficients are mole ratios.'],['Molar mass','Add the atomic masses. It is the grams in 1 mole.<div class="math">H<sub>2</sub>O = 2(1.008) + 16.00 = 18.02 g/mol</div>'],['The road map','<div class="math">grams A → moles A → moles B → grams B</div>Each arrow is one fraction you multiply by.'],['Set it up','Chain the fractions. Each unit you want gone goes on the bottom so it cancels.<div class="math">g A × '+fb('1 mol A','g A')+' × '+fb('mol B','mol A')+' × '+fb('g B','1 mol B')+'</div>Then multiply the tops and divide by the bottoms.'],['Never skip','Balance the equation first. Ratios come from coefficients, not grams.']],
+}};
+
+const ink=t=>t.replace(/\[\[(.+?)\]\]/g,'<span class="o">$1<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M62 3C25-1 1 8 2 21s30 20 60 17 40-14 36-24S72 1 40 6"/></svg></span>').replace(/~~(.+?)~~/g,'<span class="x">$1</span>');
+// each step: [what to do, the working, handwritten pointer, why]
+T.da.steps=[
+['Read the problem','Convert [[2.5 km]] to [[cm]]','circle what you have and what you want',''],
+['Write the given','[[2.5]] km','always keep the unit beside the number',''],
+['Plan the path','km → [[m]] → cm','m is the stepping stone',''],
+['Cancel km','2.5 ~~km~~ × {[[1000]] m|1 ~~km~~}','km goes on the bottom','km is on the bottom so it divides out with the km on top.'],
+['Cancel m','2.5 ~~km~~ × {1000 ~~m~~|1 ~~km~~} × {[[100]] cm|1 ~~m~~}','same trick again',''],
+['Multiply across','{2.5 × 1000 × 100|1 × 1} = [[250,000 cm]]','multiply the tops, divide by the bottoms','Smaller unit, bigger number: it makes sense.']];
+// [title, working, pointer, why, plain notes, coefficients for the atom count]
+T.bl.steps=[
+['Know your two numbers','[[3]] H[[<sub>2</sub>]]O','big number in front, small number below','',
+['<b>Coefficient</b> (the big 3): how many molecules you have. Here, 3 waters.','<b>Subscript</b> (the small 2): how many of that atom are inside one molecule. No small number means 1.','Multiply them to count atoms: H is 3 × 2 = 6, and O is 3 × 1 = 3.','Subscripts say <b>what the substance is</b>: H<sub>2</sub>O is water, H<sub>2</sub>O<sub>2</sub> is hydrogen peroxide. So never change them. To balance, change only coefficients.']],
+['Read the equation',sub('C3H8 + O2 → CO2 + H2O'),'propane burning in oxygen','',
+['Left of the arrow: <b>reactants</b>, what you start with.','Right of the arrow: <b>products</b>, what you end up with. The arrow means “turns into”.','Balancing means each kind of atom has the same count on both sides, because atoms are only rearranged.']],
+['Count the atoms',sub('C3H8 + O2 → CO2 + H2O'),'make a tally before changing anything','',
+['Go one element at a time: C, then H, then O.','Oxygen is in both products, so add them: 2 + 1 = 3.'],[1,1,1,1]],
+['Balance carbon',sub('C3H8 + O2 → [[3]]CO2 + H2O'),'put 3 in front of CO<sub>2</sub>','',
+['Left has 3 C, right has 1. Each CO<sub>2</sub> carries 1 C, so we need 3 of them.','The 3 multiplies the whole molecule, so oxygen on the right changes too. Recount.'],[1,1,3,1]],
+['Balance hydrogen',sub('C3H8 + O2 → 3CO2 + [[4]]H2O'),'put 4 in front of H<sub>2</sub>O','',
+['Left has 8 H. Each water carries 2 H.','8 needed ÷ 2 per water = 4 waters.'],[1,1,3,4]],
+['Balance oxygen last',sub('C3H8 + [[5]]O2 → 3CO2 + 4H2O'),'put 5 in front of O<sub>2</sub>','We saved O for last because O<sub>2</sub> holds only oxygen, so it won’t upset C or H.',
+['Right side O: (3 × 2) + (4 × 1) = 10.','Each O<sub>2</sub> carries 2 O, so 10 ÷ 2 = 5.'],[1,5,3,4]],
+['Final check',sub('[[C3H8 + 5O2 → 3CO2 + 4H2O]]'),'balanced!','',
+['Every element matches on both sides.','Coefficients 1, 5, 3, 4 are the smallest whole numbers. A 1 is not written.'],[1,5,3,4]]];
+function count(k){const x=RX[5],L={},R={};x.all.forEach((f,i)=>{const side=i<x.l.length?L:R;for(const [e,n] of Object.entries(atoms(f)))side[e]=(side[e]||0)+n*k[i]});return [L,R]}
+function tally(k,kp){const [L,R]=count(k),[pL,pR]=kp?count(kp):[L,R],c=(v,q)=>`<td${v!=q?' class="chg"':''}>${v}</td>`;
+ return '<table'+(kp?' class="keep"':'')+'><tr><th>Atom</th><th>Left</th><th>Right</th><th></th></tr>'+Object.keys(L).map(e=>`<tr><td>${e}</td>${c(L[e],pL[e])}${c(R[e],pR[e])}<td>${L[e]==R[e]?'✔':'✘'}</td></tr>`).join('')+'</table>'}
+T.st.steps=[
+['Read the problem','[[8.00 g H2]] → ? g H2O','given and wanted',''],
+['Balance first','[[2]]H2 + O2 → [[2]]H2O','these are the recipe numbers',''],
+['Write the given','8.00 g H2','start with what you know, unit and all',''],
+['Grams to moles','8.00 ~~g~~ ~~H2~~ × {1 mol H2|[[2.016]] ~~g H2~~}','molar mass = 2 × 1.008','The equation’s numbers count moles, not grams, so convert first. Grams go on the bottom so they cancel.'],
+['Use the mole ratio','8.00 ~~g~~ ~~H2~~ × {1 ~~mol H2~~|2.016 ~~g H2~~} × {[[2]] mol H2O|[[2]] ~~mol H2~~}','wanted on top, given on bottom','The 2 and 2 come straight from the balanced equation.'],
+['Moles to grams','8.00 ~~g~~ ~~H2~~ × {1 ~~mol H2~~|2.016 ~~g H2~~} × {2 ~~mol H2O~~|2 ~~mol H2~~} × {[[18.02]] g H2O|1 ~~mol H2O~~}','molar mass of water','Only g H<sub>2</sub>O is left uncancelled, so that is the unit of the answer.'],
+['Multiply across','{8.00 × 1 × 2 × 18.02|2.016 × 2 × 1} = [[71.5 g H2O]]','multiply the tops, divide by the bottoms','']];
+// only write what changed since the previous step; unchanged words stay put
+const pen=w=>ink(frac(sub(w))),plain=w=>w.replace(/\[\[|\]\]|~~/g,''),toks=w=>w.match(/(?:\{[^}]*\}|\[\[.*?\]\]|~~.*?~~|\S)+/g)||[];
+function diff(w,o){const a=toks(w);if(o==null)return a.map(x=>`<span class="n">${pen(x)}</span>`).join(' ');
+ if(plain(w)==plain(o))return pen(w);
+ const b=toks(o),pa=a.map(plain),pb=b.map(plain);let s=0,e=0;
+ while(s<a.length&&s<b.length&&pa[s]==pb[s])s++;
+ while(e<a.length-s&&e<b.length-s&&pa[a.length-1-e]==pb[b.length-1-e])e++;
+ return a.map((x,i)=>{if(i<s||i>=a.length-e){const j=i<s?i:b.length-a.length+i;return `<span${x==b[j]?' class="still"':''}>${pen(x)}</span>`}
+  if(a.length==b.length&&pa[i].endsWith(pb[i])&&x.endsWith(pb[i]))return `<span class="n">${pen(x.slice(0,-pb[i].length))}</span>${pen(pb[i])}`;
+  return `<span class="n">${pen(x)}</span>`}).join(' ')}
+const back=h=>`<button class="alt" onclick="location.hash='${h}'">‹ Back</button>`;
+function route(){
+ const [id,mode]=location.hash.slice(1).split('-'),t=T[id];scrollTo(0,0);app.classList.remove('in');void app.offsetWidth;app.classList.add('in');
+ document.documentElement.style.setProperty('--c',t?t.c:'#6c4fc4');
+ if(!t){app.innerHTML='<header><h1>CHEM 101</h1><p>What are we reviewing today?</p></header><div class="tiles">'+Object.entries(T).map(([k,v])=>`<button class="tile" style="--c:${v.c}" onclick="location.hash='${k}'"><span class="sym">${v.sym}</span><span><b>${v.name}</b>${v.tag}</span></button>`).join('')+'</div>';return}
+ if(!mode){app.innerHTML=back('')+`<header><h1>${t.name}</h1><p>How do you want to start?</p></header><div class="tiles">`+[['lesson','📖','Lesson','Learn the ideas first'],['steps','🪜','Step-by-step guide','Walk through one problem'],['practice','🧪','Practice','Answer and get feedback']].map(m=>`<button class="tile" onclick="location.hash='${id}-${m[0]}'"><span class="sym">${m[1]}</span><span><b>${m[2]}</b>${m[3]}</span></button>`).join('')+'</div>';return}
+ app.innerHTML=back(id)+`<header><h1>${t.name}</h1></header><div id="body"></div>`;
+ const b=$('#body'),go=`<div class="row"><button onclick="location.hash='${id}-practice'">Start practice</button></div>`;
+ if(mode=='lesson')b.innerHTML='<div class="grid">'+t.lesson.map(([h,p])=>`<section class="card"><h3>${h}</h3>${p}</section>`).join('')+'</div>'+go;
+ else if(mode=='steps'){let n=0,busy=0;const N=t.steps.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const sh=(i,p)=>{const [h,w,note,why,how,k]=t.steps[i],q=p==null?null:t.steps[p];return `<h4>${i+1}. ${h}</h4><div class="work">${diff(w,q&&q[1])}</div><div class="note">${note}</div>${how?`<ul class="how">${how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${k?tally(k,q&&q[5]):''}${why?`<p class="aside"><b>Why?</b> ${why}</p>`:''}`};
+  // hidden copies of every step size the board to the tallest one, so it never grows or jumps
+  b.innerHTML='<div class="board" id="list">'+t.steps.map((_,i)=>`<div class="stp ghost" aria-hidden="true">${sh(i)}</div>`).join('')+'<div class="stp" id="live" aria-live="polite"></div><i class="eraser" id="er"></i></div><div class="row dock"><button class="alt" id="pv">‹ Previous step</button><button id="nx"></button><button class="alt" id="re">Erase and restart</button></div>';
+  const live=$('#live'),er=$('#er');
+  const show=(p,quiet)=>{live.className='stp'+(quiet?' still':'');live.innerHTML=sh(n,p);$('#pv').disabled=!n;$('#nx').textContent=n<N-1?`Next step (${n+1} of ${N})`:'Start practice'};
+  const swap=f=>{if(busy)return;if(calm){f();return}busy=1;er.classList.add('go');live.classList.add('wipe');setTimeout(()=>{f();er.classList.remove('go');busy=0},760)};
+  show();
+  $('#nx').onclick=()=>{if(n==N-1){location.hash=id+'-practice';return}if(!busy){n++;show(n-1)}};
+  $('#pv').onclick=()=>{if(busy||!n)return;n--;show(null,1)};
+  $('#re').onclick=()=>{if(n)swap(()=>{n=0;show()})}}
+ else P[id]();
+}
+
+const line=(ok,msg)=>`<p class="${ok?'ok':'bad'}">${ok?'✅':'❌'} ${msg}</p>`;
+function frame(html,check,fresh){
+ $('#body').innerHTML=`<section class="card">${html}</section><div class="row"><button id="chk">Check my answer</button><button class="alt" id="new">New problem</button></div><div id="fb" aria-live="polite"></div>`;
+ $('#new').onclick=fresh;
+ $('#chk').onclick=()=>{const [all,out]=check();
+  $('#fb').innerHTML=`<section class="card"><h3>${all?'All correct! 🎉':'Let’s fix these'}</h3>${out}<div class="row"><button id="again">Try this one again</button><button class="alt" id="next">New problem</button></div></section>`;
+  $('#next').onclick=fresh;
+  $('#again').onclick=()=>{$('#fb').innerHTML='';scrollTo({top:0,behavior:'smooth'})};
+  $('#fb').scrollIntoView({behavior:'smooth'})};
+}
+const val=i=>{const v=$(i).value.replace(/,/g,'').trim();return v===''?NaN:Number(v)};
+const field=(i,l)=>`<label>${l}<input id="${i}" inputmode="decimal"></label>`;
+
+const F=(a,u,b,v)=>({t:fb(`${a} ${u}`,`${b} ${v}`),top:u,bot:v,x:a/b});
+const pair=(a,u,b,v)=>[F(b,v,a,u),F(a,u,b,v)];
+const KM=pair(1,'km',1000,'m'),CM=pair(1,'m',100,'cm'),IN=pair(1,'in',2.54,'cm'),KG=pair(1,'kg',1000,'g'),LT=pair(1,'L',1000,'mL'),HR=pair(1,'h',60,'min'),MN=pair(1,'min',60,'s'),M2=pair(1,'m',100,'cm');
+const DA=[['km','cm',[KM,CM]],['h','s',[HR,MN]],['in','m',[IN,[M2[1],M2[0]]]],['kg','g',[KG]],['L','mL',[LT]]];
+
+const P={
+da(){const [from,to,path]=rnd(DA),n=rnd([2,3.5,4,7.25,12,0.6]),right=path.map(p=>p[0]);
+ const opts=path.flat().sort((a,b)=>a.t.localeCompare(b.t)),ans=right.reduce((a,f)=>a*f.x,n);
+ const sel=(i,list)=>`<select id="${i}"><option value="">Choose…</option>${list.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select>`;
+ const units=['km','m','cm','in','kg','g','L','mL','h','min','s'];
+ frame(`<h3>Convert ${n} ${from} to ${to}</h3>`+right.map((_,i)=>`<div>Factor ${i+1}: tap one<div class="pick" id="f${i}">${opts.map((o,j)=>`<button type="button" data-v="${j}">${o.t}</button>`).join('')}</div></div>`).join('')+field('a','Final number')+`<label>Final unit${sel('u',units)}</label>`,()=>{
+  let all=true,out='',u=from;
+  const add=(ok,m)=>{all=all&&ok;out+=line(ok,m)};
+  right.forEach((r,i)=>{const c=opts[$('#f'+i).dataset.v??-1];
+   add(c===r,c===r?`Factor ${i+1} cancels ${u}.`:!c?`Factor ${i+1} is blank.`:c.top==u?`Factor ${i+1} is upside down. Put ${u} on the bottom so it cancels. Use ${r.t}.`:`Factor ${i+1} doesn’t fit here. You need to cancel ${u} and get ${r.top}: ${r.t}.`);u=r.top});
+  const a=val('#a');
+  add(near(a,ans),near(a,ans)?'The number is right.':isNaN(a)?'Enter a number.':near(a,n*n/ans)?'Your number comes from flipped factors. Multiply by the top, divide by the bottom.':`The number is off. ${n} × ${right.map(f=>f.t).join(' × ')} = ${fmt(ans)}.`);
+  const un=units[$('#u').value];add(un==to,un==to?'Unit is right.':`The final unit should be ${to}.`);
+  return [all,out]},P.da);
+ document.querySelectorAll('.pick').forEach(p=>p.onclick=e=>{const b=e.target.closest('button');if(!b)return;p.dataset.v=b.dataset.v;p.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))})},
+
+bl(){const x=rnd(RX);
+ frame(`<h3>Balance this equation</h3><p>Fill every box, including 1s.</p><div class="eq">${x.all.map((f,i)=>`${i==x.l.length?'→':i?'+':''}<input inputmode="numeric" aria-label="coefficient of ${f}"><span>${sub(f)}</span>`).join('')}</div>`,()=>{
+  const k=[...document.querySelectorAll('.eq input')].map(e=>Number(e.value));
+  if(k.some(v=>!Number.isInteger(v)||v<1))return [false,line(false,'Every box needs a whole number of 1 or more.')];
+  const L={},R={};x.all.forEach((f,i)=>{const s=i<x.l.length?L:R;for(const [e,n] of Object.entries(atoms(f)))s[e]=(s[e]||0)+n*k[i]});
+  let all=true,rows='',out='';
+  for(const e in L){const ok=L[e]==R[e];all=all&&ok;rows+=`<tr class="${ok?'ok':'bad'}"><td>${e}</td><td>${L[e]}</td><td>${R[e]}</td><td>${ok?'✅':'❌'}</td></tr>`;
+   if(!ok)out+=line(false,`${e}: ${L[e]} on the left, ${R[e]} on the right. The ${L[e]<R[e]?'left':'right'} side needs more.`)}
+  if(all){const g=k.reduce((a,b)=>{while(b)[a,b]=[b,a%b];return a});
+   if(g>1){all=false;out+=line(false,`Balanced, but not the simplest. Divide every coefficient by ${g}.`)}else out=line(true,eqText(x,true))}
+  return [all,`<table><tr><th>Atom</th><th>Left</th><th>Right</th><th></th></tr>${rows}</table>`+out]},P.bl)},
+
+st(){const x=rnd(RX),i=rnd(x.l.map((_,j)=>j)),j=rnd(x.all.map((_,q)=>q).slice(x.l.length));
+ const A=x.all[i],B=x.all[j],g=rnd([5,8,10,25,40]),Ma=mm(A),Mb=mm(B),na=g/Ma,nb=na*x.k[j]/x.k[i],gb=nb*Mb;
+ frame(`<h3>How many grams of ${sub(B)} form when ${g} g of ${sub(A)} fully reacts?</h3><div class="math">${eqText(x,true)}</div><p>Atomic masses: ${Object.keys({...atoms(A),...atoms(B)}).map(e=>e+' '+AW[e]).join(', ')}</p>`+field('m',`1. Molar mass of ${sub(A)} (g/mol)`)+field('n',`2. Moles of ${sub(A)}`)+field('o',`3. Moles of ${sub(B)}`)+field('z',`4. Grams of ${sub(B)}`),()=>{
+  const m=val('#m'),n=val('#n'),o=val('#o'),z=val('#z');let all=true,out='';
+  const step=(num,v,t,carry,how,flip)=>{const ok=near(v,t);all=all&&ok;
+   out+=line(ok,`Step ${num}: `+(ok?'correct.':isNaN(v)?`blank. ${how}`:near(v,carry)?`your method is right, but an earlier mistake carried over. Correct value: ${fmt(t)}.`:near(v,flip)?`you flipped the operation. ${how} = ${fmt(t)}.`:`not quite. ${how} = ${fmt(t)}.`))};
+  step(1,m,Ma,NaN,`Add the atomic masses in ${sub(A)}`,NaN);
+  step(2,n,na,g/m,`${g} g × ${fb('1 mol',fmt(Ma)+' g')}`,g*Ma);
+  step(3,o,nb,n*x.k[j]/x.k[i],`${fmt(na)} mol ${sub(A)} × ${fb(x.k[j]+' mol '+sub(B),x.k[i]+' mol '+sub(A))}`,na*x.k[i]/x.k[j]);
+  step(4,z,gb,o*Mb,`${fmt(nb)} mol × ${fb(fmt(Mb)+' g',`1 mol`)} (molar mass of ${sub(B)})`,nb/Mb);
+  return [all,out]},P.st)}
+};
+
+for(let i=0;i<7;i++){const d=document.createElement('div'),s=20+i*9;d.className='bub';d.style.cssText=`left:${i*15}%;width:${s}px;height:${s}px;animation-delay:-${i*5%16}s`;document.body.prepend(d)}
+onhashchange=route;route();
+setTimeout(()=>$('#splash').classList.add('gone'),2400);
+</script>
+</body>
+</html>
